@@ -8,38 +8,29 @@ on:
       - "master"
       - "main"
 
+env:
+  MISE_TASK_RUN_AUTO_INSTALL: "false"
+
 jobs:
   typos:
     name: typos
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - uses: taiki-e/install-action@v2
+      - uses: jdx/mise-action@v5.6.2
         with:
-          tool: typos-cli@1
-      - run: typos
+          install_args: typos
+      - run: mise run typos
 
-  taplo-fmt:
-    name: taplo fmt
+  oxfmt:
+    name: oxfmt
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - uses: taiki-e/install-action@v2
+      - uses: jdx/mise-action@v5.6.2
         with:
-          tool: taplo-cli@0.10
-      - run: taplo fmt --check --diff
-
-  prettier-fmt:
-    name: prettier fmt
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v4
-        with:
-          node-version: lts/*
-      - run:
-          npx prettier@3 --check
-          '**/*.{md,js,ts,jsx,tsx,json,yml,yaml,css,scss,html}'
+          install_args: aqua:oxc-project/oxc/oxfmt
+      - run: mise run check-oxfmt
 
   rust-fmt:
     name: Cargo fmt (nightly)
@@ -225,8 +216,7 @@ jobs:
     if: always()
     needs:
       - typos
-      - taplo-fmt
-      - prettier-fmt
+      - oxfmt
       - rust-fmt
       - msrv
       - rust-clippy

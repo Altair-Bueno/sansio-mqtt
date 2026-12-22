@@ -82,8 +82,8 @@ the following sections:
 
 1. **Executive Summary** (2–4 sentences): Total sites found, classification
    breakdown, overall safety verdict.
-2. **Inventory Table** (one row per site): | File | Line | Type | Classification
-   | Severity | List all sites regardless of classification.
+2. **Inventory Table** (one row per site): | File | Line | Type |
+   Classification | Severity | List all sites regardless of classification.
 3. **`#![forbid(unsafe_code)]` Status Table** (one row per crate): | Crate | Has
    forbid | Contains unsafe | Status |
 4. **Detailed Findings** (one subsection per non-NECESSARY site): File:line,
