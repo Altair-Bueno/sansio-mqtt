@@ -53,7 +53,6 @@ fn connect_command() -> Command {
 /// Checks the client asked for the `mqtt` subprotocol [MQTT-6.0.0-3] and
 /// selects it.
 #[expect(
-    clippy::result_large_err,
     clippy::unnecessary_wraps,
     reason = "tungstenite's handshake `Callback` dictates this signature and its error type"
 )]

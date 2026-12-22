@@ -57,10 +57,10 @@ rustls-platform-verifier = [
 
 [dev-dependencies]
 futures-util = { workspace = true, features = ["sink"] }
-rcgen = { workspace = true, features = ["crypto", "pem", "ring"] }
+rcgen = { workspace = true, features = ["aws_lc_rs", "crypto", "pem"] }
 tempfile = { workspace = true }
 usage-rs = { workspace = true, features = ["diagnostics", "help"] }
-tokio-rustls = { workspace = true, features = ["ring"] }
+tokio-rustls = { workspace = true, features = ["aws_lc_rs"] }
 encode = { workspace = true }
 sansio-mqtt-v5-wire = { workspace = true }
 winnow = { workspace = true }

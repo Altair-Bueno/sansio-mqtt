@@ -26,6 +26,7 @@ use tokio_rustls::TlsAcceptor;
 use tokio_rustls::rustls::ClientConfig;
 use tokio_rustls::rustls::RootCertStore;
 use tokio_rustls::rustls::ServerConfig;
+use tokio_rustls::rustls::crypto::aws_lc_rs;
 use tokio_rustls::rustls::pki_types::ServerName;
 use tokio_tungstenite::accept_hdr_async;
 use tokio_tungstenite::tungstenite::Message;
@@ -42,7 +43,6 @@ const CONNACK: [u8; 5] = [0x20, 0x03, 0x00, 0x00, 0x00];
 
 /// Selects the `mqtt` subprotocol the client must request [MQTT-6.0.0-3].
 #[expect(
-    clippy::result_large_err,
     clippy::unnecessary_wraps,
     reason = "tungstenite's handshake `Callback` dictates this signature and its error type"
 )]
@@ -61,7 +61,9 @@ fn select_mqtt(request: &Request, mut response: Response) -> Result<Response, Er
 async fn secure_websocket_carries_mqtt_through_tls() {
     let certified = rcgen::generate_simple_self_signed(vec!["localhost".to_owned()]).unwrap();
     let acceptor = TlsAcceptor::from(Arc::new(
-        ServerConfig::builder()
+        ServerConfig::builder_with_provider(Arc::new(aws_lc_rs::default_provider()))
+            .with_safe_default_protocol_versions()
+            .unwrap()
             .with_no_client_auth()
             .with_single_cert(
                 vec![certified.cert.der().clone()],
@@ -72,7 +74,9 @@ async fn secure_websocket_carries_mqtt_through_tls() {
     let mut roots = RootCertStore::empty();
     roots.add(certified.cert.der().clone()).unwrap();
     let tls = tokio_rustls::TlsConnector::from(Arc::new(
-        ClientConfig::builder()
+        ClientConfig::builder_with_provider(Arc::new(aws_lc_rs::default_provider()))
+            .with_safe_default_protocol_versions()
+            .unwrap()
             .with_root_certificates(roots)
             .with_no_client_auth(),
     ));
