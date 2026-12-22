@@ -12,9 +12,9 @@ repository = "https://github.com/Altair-Bueno/sansio-mqtt"
 keywords = ["mqtt", "sans-io", "iot", "protocol"]
 
 [workspace.dependencies]
-sansio-mqtt-protocol = { path = "crates/sansio-mqtt-protocol", default-features = false }
-sansio-mqtt-v5-protocol = { path = "crates/sansio-mqtt-v5-protocol", default-features = false }
-sansio-mqtt-v5-wire = { path = "crates/sansio-mqtt-v5-wire", default-features = false }
+sansio-mqtt-protocol = { path = "crates/sansio-mqtt-protocol", version = "0.1.0", default-features = false }
+sansio-mqtt-v5-protocol = { path = "crates/sansio-mqtt-v5-protocol", version = "0.1.0", default-features = false }
+sansio-mqtt-v5-wire = { path = "crates/sansio-mqtt-v5-wire", version = "0.1.0", default-features = false }
 
 bon = { version = "3.10.3", default-features = false }
 bytes = { version = "1", default-features = false }
