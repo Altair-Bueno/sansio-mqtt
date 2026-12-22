@@ -27,6 +27,7 @@ use tokio_rustls::TlsAcceptor;
 use tokio_rustls::rustls::ClientConfig;
 use tokio_rustls::rustls::RootCertStore;
 use tokio_rustls::rustls::ServerConfig;
+use tokio_rustls::rustls::crypto::aws_lc_rs;
 use tokio_rustls::rustls::pki_types::ServerName;
 
 const STEP: Duration = Duration::from_secs(2);
@@ -42,7 +43,9 @@ fn connect_command() -> Command {
 /// A TLS server for `localhost` and the certificate a client must trust.
 fn localhost_server() -> (TlsAcceptor, rcgen::CertifiedKey<rcgen::KeyPair>) {
     let certified = rcgen::generate_simple_self_signed(vec!["localhost".to_owned()]).unwrap();
-    let config = ServerConfig::builder()
+    let config = ServerConfig::builder_with_provider(Arc::new(aws_lc_rs::default_provider()))
+        .with_safe_default_protocol_versions()
+        .unwrap()
         .with_no_client_auth()
         .with_single_cert(
             vec![certified.cert.der().clone()],
@@ -55,7 +58,9 @@ fn localhost_server() -> (TlsAcceptor, rcgen::CertifiedKey<rcgen::KeyPair>) {
 /// A TLS context trusting only `roots`; cloning it shares the configuration.
 fn tls_context(roots: RootCertStore) -> tokio_rustls::TlsConnector {
     tokio_rustls::TlsConnector::from(Arc::new(
-        ClientConfig::builder()
+        ClientConfig::builder_with_provider(Arc::new(aws_lc_rs::default_provider()))
+            .with_safe_default_protocol_versions()
+            .unwrap()
             .with_root_certificates(roots)
             .with_no_client_auth(),
     ))

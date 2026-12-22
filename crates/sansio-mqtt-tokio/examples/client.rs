@@ -98,7 +98,7 @@ async fn main() -> Result<(), BoxError> {
         )
         .init();
     // TLS brokers need a process-wide rustls crypto provider.
-    drop(tokio_rustls::rustls::crypto::ring::default_provider().install_default());
+    drop(tokio_rustls::rustls::crypto::aws_lc_rs::default_provider().install_default());
 
     let mut url = cli.url.clone();
     if let Some(ca) = &cli.ca {

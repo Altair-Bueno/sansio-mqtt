@@ -33,6 +33,7 @@ use tokio::time::timeout;
 use tokio_rustls::TlsAcceptor;
 use tokio_rustls::rustls::ServerConfig;
 use tokio_rustls::rustls::crypto::CryptoProvider;
+use tokio_rustls::rustls::crypto::aws_lc_rs;
 use tokio_tungstenite::accept_hdr_async;
 use tokio_tungstenite::tungstenite::Message;
 use tokio_tungstenite::tungstenite::handshake::server::ErrorResponse;
@@ -63,7 +64,7 @@ fn parse(url: &str) -> Url {
 fn install_crypto_provider() {
     if CryptoProvider::get_default().is_none() {
         // Another test may win the race; either way one is installed.
-        drop(tokio_rustls::rustls::crypto::ring::default_provider().install_default());
+        drop(aws_lc_rs::default_provider().install_default());
     }
 }
 
@@ -71,7 +72,9 @@ fn install_crypto_provider() {
 /// must trust.
 fn localhost_server() -> (TlsAcceptor, tempfile::NamedTempFile) {
     let certified = rcgen::generate_simple_self_signed(vec!["localhost".to_owned()]).unwrap();
-    let config = ServerConfig::builder()
+    let config = ServerConfig::builder_with_provider(Arc::new(aws_lc_rs::default_provider()))
+        .with_safe_default_protocol_versions()
+        .unwrap()
         .with_no_client_auth()
         .with_single_cert(
             vec![certified.cert.der().clone()],
@@ -261,7 +264,6 @@ async fn connect_mqtts_url_without_ca_uses_the_platform_verifier() {
 /// Checks the client asked for the `mqtt` subprotocol on `/mqtt` and selects
 /// it.
 #[expect(
-    clippy::result_large_err,
     clippy::unnecessary_wraps,
     reason = "tungstenite's handshake `Callback` dictates this signature and its error type"
 )]
