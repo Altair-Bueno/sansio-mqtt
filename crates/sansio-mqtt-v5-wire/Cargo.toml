@@ -4,6 +4,7 @@ version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 description = "MQTT v5.0 control packet types with zero-copy parsers and encoders, no_std"
+license.workspace = true
 repository.workspace = true
 keywords.workspace = true
 categories = [
