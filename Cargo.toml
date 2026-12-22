@@ -7,6 +7,7 @@ resolver = "2"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.97.0"
+license = "MIT"
 repository = "https://github.com/Altair-Bueno/sansio-mqtt"
 keywords = ["mqtt", "sans-io", "iot", "protocol"]
 
@@ -75,8 +76,6 @@ all = { level = "warn", priority = -1 }
 pedantic = { level = "warn", priority = -1 }
 cargo = { level = "warn", priority = -1 }
 multiple_crate_versions = "allow"
-# The crates have no license yet; re-enable once one is chosen.
-cargo_common_metadata = "allow"
 std_instead_of_core = "warn"
 std_instead_of_alloc = "warn"
 alloc_instead_of_core = "warn"

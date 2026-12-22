@@ -4,6 +4,7 @@ version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 description = "Tokio driver for the sansio-mqtt sans-I/O MQTT clients, with optional TLS and WebSocket transports"
+license.workspace = true
 repository.workspace = true
 keywords.workspace = true
 categories = ["network-programming", "asynchronous"]
