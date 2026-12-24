@@ -57,7 +57,8 @@ where
                     &self.properties,
                 ),
                 |(reason_code, properties)| {
-                    let success = **reason_code == DisconnectReasonCode::NormalDisconnection;
+                    let success =
+                        *reason_code.as_ref() == DisconnectReasonCode::NormalDisconnection;
                     let no_properties = properties.is_empty();
 
                     !(success && no_properties)
