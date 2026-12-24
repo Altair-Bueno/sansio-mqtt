@@ -120,7 +120,7 @@ jobs:
         with:
           toolchain: nightly
           components: llvm-tools-preview
-      - uses: taiki-e/install-action@4fead11d320dd82fe0017341561c0da863a5896b # v2
+      - uses: taiki-e/install-action@f3a5dec8ce3745cc672898b7480dc5425573cb87 # v2
         with:
           tool: cargo-llvm-cov@0.9,cargo-nextest@0.9
       # `target/` is deliberately not cached: instrumented binaries left over
@@ -171,7 +171,7 @@ jobs:
             fuzz/target/
           key:
             ${{ runner.os }}-${{ github.job }}-${{ hashFiles('**/Cargo.toml') }}
-      - uses: taiki-e/install-action@4fead11d320dd82fe0017341561c0da863a5896b # v2
+      - uses: taiki-e/install-action@f3a5dec8ce3745cc672898b7480dc5425573cb87 # v2
         with:
           tool: cargo-fuzz@0.13
       - name: Smoke-test parse_control_packet
@@ -201,7 +201,7 @@ jobs:
             fuzz/target/
           key:
             ${{ runner.os }}-${{ github.job }}-${{ hashFiles('**/Cargo.toml') }}
-      - uses: taiki-e/install-action@4fead11d320dd82fe0017341561c0da863a5896b # v2
+      - uses: taiki-e/install-action@f3a5dec8ce3745cc672898b7480dc5425573cb87 # v2
         with:
           tool: cargo-fuzz@0.13
       - name: Smoke-test roundtrip_control_packet
