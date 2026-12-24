@@ -262,8 +262,10 @@ where
     }
 
     #[tracing::instrument(skip_all)]
-    fn close(&mut self) -> Result<(), Self::Error> {
-        self.dispatch(ClientState::close)
+    fn close(&mut self, now: Self::Time) -> Result<(), Self::Error> {
+        let result = self.dispatch(ClientState::close);
+        self.scratchpad.stamp_sent(now);
+        result
     }
 
     fn poll_read(&mut self) -> Option<Self::Rout> {

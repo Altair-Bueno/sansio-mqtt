@@ -390,7 +390,7 @@ fn close_while_connecting_clears_the_connect_deadline() {
     let mut client = Client::<Duration>::default();
     connect(&mut client, connect_options());
 
-    assert_eq!(client.close(), Ok(()));
+    assert_eq!(client.close(Duration::ZERO), Ok(()));
 
     assert_eq!(client.poll_timeout(), None);
 }

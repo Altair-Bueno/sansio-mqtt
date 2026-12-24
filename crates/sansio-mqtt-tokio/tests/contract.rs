@@ -71,7 +71,7 @@ impl<'bytes>
         Ok(())
     }
 
-    fn close(&mut self) -> Result<(), Error> {
+    fn close(&mut self, _now: Instant) -> Result<(), Error> {
         Ok(())
     }
 
@@ -173,7 +173,7 @@ impl<'bytes>
         Ok(())
     }
 
-    fn close(&mut self) -> Result<(), Error> {
+    fn close(&mut self, _now: Instant) -> Result<(), Error> {
         Ok(())
     }
 

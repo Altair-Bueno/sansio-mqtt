@@ -22,7 +22,7 @@ bytestring = { version = "1", default-features = false }
 encode = { version = "2.0.0", default-features = false }
 libfuzzer-sys = { version = "0.4", default-features = false }
 rstest = { version = "0.29.0", default-features = false }
-sansio = { version = "1.0.1", default-features = false }
+sansio = { version = "2.0.0", default-features = false }
 semver = { version = "1.0.28", default-features = false }
 serde = { version = "1.0.229", default-features = false }
 serde_path_to_error = { version = "0.1.20", default-features = false }
