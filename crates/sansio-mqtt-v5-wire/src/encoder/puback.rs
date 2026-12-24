@@ -29,7 +29,7 @@ where
                     &self.properties,
                 ),
                 |(reason_code, properties)| {
-                    let success = **reason_code == PubAckReasonCode::Success;
+                    let success = *reason_code.as_ref() == PubAckReasonCode::Success;
                     let no_properties = properties.is_empty();
 
                     !(success && no_properties)
