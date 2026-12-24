@@ -88,8 +88,8 @@ impl<'bytes>
         sansio::Protocol::<IncomingData<'bytes, Instant>, _, _>::poll_timeout(&mut *self.0)
     }
 
-    fn close(&mut self) -> Result<(), Error> {
-        sansio::Protocol::<IncomingData<'bytes, Instant>, _, _>::close(&mut *self.0)
+    fn close(&mut self, now: Instant) -> Result<(), Error> {
+        sansio::Protocol::<IncomingData<'bytes, Instant>, _, _>::close(&mut *self.0, now)
     }
 }
 

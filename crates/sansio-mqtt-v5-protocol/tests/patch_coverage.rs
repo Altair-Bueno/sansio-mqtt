@@ -498,7 +498,7 @@ fn socket_error_while_connected_resets_and_reports_disconnected() {
 fn close_before_first_connect_is_a_quiet_no_op() {
     let mut client = Client::<Duration>::default();
 
-    assert_eq!(client.close(), Ok(()));
+    assert_eq!(client.close(Duration::ZERO), Ok(()));
     assert!(client.poll_read().is_none());
     assert!(client.poll_write().is_none());
     assert!(client.poll_event().is_none());

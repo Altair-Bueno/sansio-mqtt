@@ -3283,7 +3283,7 @@ fn stale_read_buffer_is_cleared_on_close() {
         Ok(())
     );
 
-    assert_eq!(client.close(), Ok(()));
+    assert_eq!(client.close(Duration::ZERO), Ok(()));
     assert!(matches!(client.poll_read(), Some(Event::Disconnected(_))));
     assert!(matches!(
         client.poll_event(),
@@ -3320,7 +3320,7 @@ fn close_enqueues_disconnect_and_close_socket() {
     let mut client = Client::<Duration>::default();
     connect_default(&mut client);
 
-    assert_eq!(client.close(), Ok(()));
+    assert_eq!(client.close(Duration::ZERO), Ok(()));
     assert_eq!(client.poll_write(), Some(Bytes::from_static(&[0xE0, 0x00])));
     assert!(matches!(
         client.poll_event(),
@@ -3353,7 +3353,7 @@ fn close_succeeds_even_when_disconnect_packet_exceeds_maximum_packet_size() {
     );
     assert!(matches!(client.poll_read(), Some(Event::Connected(_))));
 
-    assert_eq!(client.close(), Ok(()));
+    assert_eq!(client.close(Duration::ZERO), Ok(()));
     assert_eq!(client.poll_write(), None);
     assert!(matches!(
         client.poll_event(),
@@ -3421,7 +3421,7 @@ fn timeout_is_cleared_on_close() {
     // + 5 = 47).
     assert_eq!(close_client.poll_timeout(), Some(Duration::from_secs(47)));
 
-    assert_eq!(close_client.close(), Ok(()));
+    assert_eq!(close_client.close(Duration::from_secs(42)), Ok(()));
     assert_eq!(close_client.poll_timeout(), None);
 
     let mut socket_closed_client = Client::<Duration>::new(
